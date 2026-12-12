@@ -1,34 +1,49 @@
-# Knowledge base mẫu — Voice Agent cơ bản
+# Trung tâm Hành chính Sinh viên — FAQ (dữ liệu lab)
 
-Mỗi mục bắt đầu bằng "## Câu hỏi". Phần bên dưới là câu trả lời mà agent được phép dùng.
-Học viên thay file này bằng tài liệu của domain mình chọn (tối thiểu 15 mục).
+## Đăng ký học phần qua cổng nào?
+Sinh viên đăng ký học phần trên Cổng Thông tin Sinh viên, mục Đăng ký học phần. Thời gian đăng ký chỉ mở trong lịch từng học kỳ và hệ thống không ghi nhận hồ sơ gửi ngoài cổng.
 
-## Voice agent là gì?
-Voice agent là hệ thống trò chuyện bằng giọng nói: nghe người dùng nói, hiểu ý định, có thể gọi công cụ để lấy thông tin, rồi trả lời lại bằng giọng nói theo thời gian thực.
+## Khi nào bắt đầu đợt đăng ký học phần trong học kỳ?
+Sinh viên đăng ký trong kỳ đăng ký theo lịch Học vụ đã công bố. Đợt ưu tiên dành cho sinh viên đủ điều kiện; sau đó hệ thống mở đăng ký bổ sung nếu còn chỗ.
 
-## Pipeline cascade STT LLM TTS hoạt động như thế nào?
-Pipeline cascade gồm ba bước nối tiếp. Speech-to-Text chuyển giọng nói thành văn bản, mô hình ngôn ngữ LLM đọc văn bản và tạo câu trả lời, sau đó Text-to-Speech đọc câu trả lời thành giọng nói. Ưu điểm là dễ thay từng thành phần và dễ debug.
+## Học phần bị trùng lịch làm sao?
+Nếu hai học phần trùng giờ, sinh viên chọn học phần thay thế hoặc điều chỉnh sang lớp có khung giờ khác. Việc thay đổi sau ngày đăng ký chốt cần gửi yêu cầu qua mục Hỗ trợ học vụ.
 
-## Speech-to-Text STT là gì?
-Speech-to-Text, hay nhận dạng giọng nói, là mô hình chuyển âm thanh thành văn bản. Ví dụ Whisper, GPT-4o Transcribe hoặc Deepgram Nova. Chất lượng STT ảnh hưởng trực tiếp tới việc agent hiểu đúng câu hỏi.
+## Rút học phần cần thủ tục gì?
+Sinh viên gửi yêu cầu rút môn hoặc rút học phần trên Cổng Thông tin Sinh viên trước thời hạn quy định. Lý do rút phải được khai rõ và yêu cầu có thể cần phê duyệt của cố vấn học tập.
 
-## Text-to-Speech TTS là gì?
-Text-to-Speech là mô hình tổng hợp giọng nói từ văn bản. Có thể chỉnh giọng đọc, tốc độ và phong cách. TTS dạng streaming giúp phát âm thanh ngay khi có câu đầu tiên, giảm thời gian chờ.
+## Xin xác nhận đang học ở đâu?
+Sinh viên nộp yêu cầu xác nhận đang học trong mục Giấy tờ hành chính. Loại xác nhận và ngôn ngữ có thể chọn trực tiếp; giấy thường sẵn sàng trong 2 đến 3 ngày làm việc.
 
-## VAD phát hiện giọng nói là gì?
-VAD, viết tắt của Voice Activity Detection, xác định lúc nào người dùng đang nói và lúc nào im lặng. Dự án này dùng Silero VAD. Tham số stop secs quyết định im lặng bao lâu thì coi là người dùng đã nói xong.
+## Làm sao xin bản sao bảng điểm?
+Sinh viên tạo yêu cầu bản sao bảng điểm trên Cổng Thông tin Sinh viên, mục Giấy tờ hành chính. Bản điểm điện tử được gửi qua email trường, còn bản giấy nhận tại Văn phòng Sinh viên.
 
-## Độ trễ latency trong voice agent là gì?
-Độ trễ là khoảng thời gian từ lúc người dùng ngừng nói đến lúc nghe được âm thanh đầu tiên của bot. Hội thoại tự nhiên cần độ trễ dưới khoảng một giây. Độ trễ gồm thời gian chờ VAD, STT, thời gian ra token đầu tiên của LLM và thời gian ra âm thanh đầu tiên của TTS.
+## Thời hạn nộp học phí là khi nào?
+Thời hạn nộp học phí được ghi trong thông báo của từng học kỳ. Nếu quá hạn, tài khoản sẽ ghi cảnh báo và quyền đăng ký lớp có thể bị hạn chế cho đến khi hoàn tất thanh toán.
 
-## Làm sao để giảm độ trễ?
-Có thể giảm stop secs của VAD, chọn model LLM nhỏ và nhanh, giới hạn số token trả lời, dùng TTS streaming và đặt server gần người dùng. Đổi lại, stop secs quá nhỏ sẽ dễ cắt ngang khi người dùng ngập ngừng.
+## Thanh toán học phí bằng hình thức nào?
+Sinh viên có thể thanh toán qua cổng ngân hàng liên kết, ví điện tử được trường hỗ trợ hoặc quầy thu ngân. Sau thanh toán, lưu biên lai để đối chiếu nếu trạng thái vẫn chưa cập nhật.
 
-## Barge-in hay ngắt lời là gì?
-Barge-in là khả năng người dùng nói chen ngang khi bot đang nói. Khi phát hiện người dùng nói, bot dừng phát âm thanh và lắng nghe câu mới. Trong dự án này bật tắt bằng biến ALLOW INTERRUPTIONS.
+## Quên hoặc thay đổi mật khẩu cổng sinh viên?
+Sinh viên dùng chức năng Quên mật khẩu bằng email trường. Nếu tài khoản bị khóa hoặc email không truy cập được, mang thẻ sinh viên đến quầy Hỗ trợ Công nghệ tại phòng 105.
 
-## Function calling giúp gì cho voice agent?
-Function calling cho phép LLM gọi công cụ như tra cứu tài liệu, kiểm tra đơn hàng hay đặt lịch. Nhờ vậy câu trả lời dựa trên dữ liệu thật thay vì mô hình tự đoán, giảm hiện tượng bịa thông tin.
+## Mất thẻ sinh viên cần làm lại thế nào?
+Báo mất tại quầy Hành chính tầng 1 để khóa thẻ. Sau đó nộp ảnh 3 nhân 4 và lệ phí làm lại, thẻ mới thường hoàn tất sau 3 ngày làm việc.
 
-## Pipecat là gì?
-Pipecat là framework mã nguồn mở bằng Python để xây dựng voice agent thời gian thực. Pipecat ghép các thành phần như transport, STT, LLM, TTS thành một pipeline và hỗ trợ nhiều nhà cung cấp dịch vụ khác nhau.
+## Chuyển chỗ ở ký túc xá như thế nào?
+Sinh viên gửi đơn đổi phòng qua mục Ký túc xá, nêu lý do và phòng mong muốn. Phòng chỉ được đổi sau khi Ban quản lý ký túc xá xác nhận còn chỗ.
+
+## Phòng làm việc cá nhân ở thư viện đặt ở đâu?
+Sinh viên đặt phòng tự học hoặc phòng nhóm trên cổng đặt lịch của thư viện. Mỗi lượt đặt tối đa 2 giờ và cần hủy trước nếu không sử dụng.
+
+## Xin bảo lưu kết quả học tập ra sao?
+Sinh viên nộp đơn bảo lưu qua mục Đơn từ, kèm lý do và minh chứng. Đơn cần cố vấn học tập và phòng Đào tạo phê duyệt trước thời hạn theo quy định học vụ.
+
+## Xin nghỉ học có phải làm đơn không?
+Đối với nghỉ 3 ngày trở lên, sinh viên nộp đơn xin nghỉ qua Cổng Thông tin Sinh viên và gửi minh chứng cho cố vấn. Với nghỉ ngắn hơn, báo trực tiếp cho giảng viên theo quy định lớp học.
+
+## Nhận bằng hoặc chứng chỉ tạm thời ở đâu?
+Sinh viên kiểm tra trạng thái cấp bằng trong mục Hồ sơ tốt nghiệp. Bằng chính thức nhận theo lịch trả bằng; chứng chỉ tạm thời cấp tại Văn phòng Sinh viên sau khi hồ sơ được duyệt.
+
+## Liên hệ cố vấn học tập thế nào?
+Sinh viên xem tên và email cố vấn trong Cổng Thông tin Sinh viên, mục Thông tin cá nhân. Có thể đặt lịch tư vấn hoặc gửi câu hỏi qua mục Hỗ trợ học vụ.
